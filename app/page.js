@@ -150,7 +150,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="mt-[17px] flex items-center gap-[12px]">
+          <div className="mt-[px] flex items-center gap-[12px]">
             <button className="rounded-full border border-[#08477f] px-[9px] py-[6px] text-[12px] font-medium text-[#08477f]">
               Pay Again
             </button>
