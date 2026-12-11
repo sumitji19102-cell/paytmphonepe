@@ -268,7 +268,7 @@ export default function App() {
       </p>
 
       <p className="text-[13px] leading-[1.35] font-medium tracking-[0.2px] text-[#292929]">
-        Money transferred from Your State Bank Of India A/c - 2856
+        Money transferred from Aneesh Kumar Maury&aposs State Bank Of India A/c - 2856
       </p>
 
       <p className="text-[13px] leading-[1.35] font-medium tracking-[0.2px] text-[#292929]">
