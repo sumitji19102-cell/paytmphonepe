@@ -261,7 +261,7 @@ export default function App() {
     </div>
 
     {/* Text Content */}
-    <div className="ml-[12px] flex flex-col gap-[24px]">
+    <div className="ml-[12px] flex flex-col gap-[19px]">
 
       <p className="text-[13px] leading-[1.35] font-medium tracking-[0.2px] text-[#292929]">
         Payment Started by Aneesh Kumar Maurya
