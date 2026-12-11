@@ -1,69 +1,277 @@
-import Image from "next/image";
 
-export default function Home() {
+"use client";
+
+import React, { useState, useEffect } from "react";
+
+export default function App() {
+  const generateReference = () => {
+    const digits = new Uint32Array(12);
+    window.crypto.getRandomValues(digits);
+
+    return (
+      String((digits[0] % 9) + 1) +
+      Array.from(digits.slice(1), n => n % 10).join("")
+    );
+  };
+
+  const [referenceNumber, setReferenceNumber] = useState("000000000000");
+  const [receiverName, setReceiverName] = useState(" ");
+  const [receiverUPI, setReceiverUPI] = useState("");
+  const [paidAt, setPaidAt] = useState("");
+
+  useEffect(() => {
+    setReferenceNumber(generateReference());
+
+    const updateDateTime = () => {
+      const now = new Date();
+
+      const time = now.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+
+      const date = now.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      });
+
+      setPaidAt(`${time}, ${date}`);
+    };
+
+    updateDateTime();
+    const interval = setInterval(updateDateTime, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const initials = receiverName
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(word => word[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase() || "TM";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
+    <div className="min-h-screen w-full bg-white font-sans text-[#292929] overflow-x-hidden">
+
+   
+      {/* Top Header */}
+      <header className="flex mt-13 h-[55px] items-center justify-between px-[13px]">
+        <div className="flex items-center gap-[10px]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18L9 12L15 6M9 12H22"
+              stroke="#222" strokeWidth="1.8"
+              strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+
+          <h1 className="text-[14px] font-extrabold tracking-[-0.4px] whitespace-nowrap">
+            Sent Successfully
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        </div>
+
+        <div className="flex items-center gap-[13px] text-[12px] font-bold text-[#08477f]">
+          <span>Share</span>
+          <span>Help</span>
+        </div>
+      </header>
+
+      {/* Main Receipt */}
+      <main className="mx-[12px] rounded-[13px] border border-[#e8e8e8] px-[12px] pt-[17px] pb-[16px]">
+
+        {/* Amount */}
+        <section>
+          <h2 className="text-[11px] font-bold">
+            Amount
+          </h2>
+
+       <div className="mt-[8px] flex items-center gap-[7px]">
+  <span className="text-[25px] font-extrabold leading-none tracking-[-1.2px]">
+    ₹15
+  </span>
+
+  <img
+    src="https://i.ibb.co/67W6gB9F/photo-2026-11-29-07-58-50.jpg"
+    alt="Demo status icon"
+    className="h-[25px] w-[25px] object-contain"
+  />
+</div>
+
+          <p className="mt-[10px] text-[12px] font-medium">
+            Rupees Fifteen Only
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+
+          <div className="mt-[14px] inline-flex items-center gap-[5px] rounded-full border border-[#c9e5d5] bg-[#e0f1e8] px-[12px] py-[6px] text-[12px] font-bold">
+            <span>💵</span>
+            Money Transfer
+          </div>
+        </section>
+
+        <div className="my-[19px] h-[1px] bg-[#e8e8e8]" />
+
+        {/* Receiver */}
+        <section>
+          <h2 className="text-[11px] font-bold">
+            To
+          </h2>
+
+          <div className="mt-[7px] flex items-center justify-between gap-2">
+            <div className="min-w-0">
+             <div className="flex items-center gap-[4px]">
+  <h2 className="whitespace-nowrap text-[17px] font-extrabold tracking-[-0.6px]">
+    {receiverName || "Receiver Name"}
+  </h2>
+
+  <img
+    src="https://i.ibb.co/kV9CC0yr/photo-2026-11-29-07-58-56.jpg"
+    alt="Demo verification icon"
+    className="h-[17px] w-[17px] shrink-0 object-contain"
+  />
+</div>
+
+              <div className="mt-[-5px] flex items-center gap-[5px]">
+  <p className="whitespace-nowrap text-[12px] font-medium">
+    UPI ID: {receiverUPI || "Enter UPI ID"}
+  </p>
+
+  <img
+    src="https://i.ibb.co/6cQ4HCsG/Phone-Pe-Logo-svg.webp"
+    alt="UPI Logo"
+    className="h-[50px] w-[50px] object-contain"
+  />
+</div>
+            </div>
+
+            <div className="flex h-[37px] w-[37px] shrink-0 items-center justify-center rounded-full bg-[#b5ffb9] text-[12px] font-bold text-[#008b58]">
+              {initials}
+            </div>
+          </div>
+
+          <div className="mt-[17px] flex items-center gap-[12px]">
+            <button className="rounded-full border border-[#08477f] px-[9px] py-[6px] text-[12px] font-medium text-[#08477f]">
+              Pay Again
+            </button>
+
+            <button className="rounded-full border border-[#08477f] px-[9px] py-[6px] text-[12px] font-medium text-[#08477f]">
+              View History
+            </button>
+          </div>
+        </section>
+
+        <div className="my-[19px] h-[1px] bg-[#e8e8e8]" />
+
+        {/* Sender */}
+        <section>
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="text-[11px] font-bold">
+                From
+              </h2>
+
+              <h2 className="mt-[4px] whitespace-nowrap text-[16px] font-extrabold tracking-[-0.5px]">
+                Aneesh Kumar Maury
+              </h2>
+            </div>
+
+            <img
+              src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=150"
+              alt="Profile"
+              className="h-[37px] w-[37px] shrink-0 rounded-full border border-[#e5e5e5] object-cover"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          </div>
+
+          <p className="mt-[8px] text-[12px] font-medium">
+            UPI ID: maurya.aneesh@ptyes
+          </p>
+
+          <div className="mt-[5px] flex items-center gap-[6px]">
+
+
+  <p className="text-[12px] font-medium">
+    State Bank Of India - 2856
+  </p>
+    <img
+    src="https://i.ibb.co/W4T5sH99/SBI-logo.jpg"
+    alt="Bank Logo"
+    className="h-[12px] w-[12px] rounded-full object-contain"
+  />
+</div>
+
+          <div className="mt-[19px] space-y-[5px] text-[12px] font-medium">
+          
+
+            <p>
+              Paid at {paidAt || "Loading date and time..."}
+            </p>
+
+            <p className="flex flex-wrap items-center gap-[4px]">
+              UPI Ref No: {referenceNumber}
+              <span className="text-[12px] text-blue-800 font-bold">Copy</span>
+            </p>
+          </div>
+        </section>
+
+        
+
       </main>
+      <div className="w-full max-w-md overflow-hidden rounded-xl">
+
+        <img
+          src="https://i.ibb.co/bMTng55R/photo-2026-11-29-07-59-00-removebg-preview.png"
+          alt="Poster"
+          className="w-full h-auto object-contain"
+        />
+
+      </div>
+
+ <div className="overflow-hidden rounded-xl">
+  <img
+    src="https://i.ibb.co/spYCgmS9/file-0000000098888211aaad493b2e530d05.png"
+    alt="Poster"
+    className="w-full h-[55px] object-contain"
+  />
+</div>
+
+      {/* Two Input Boxes */}
+      <div className="mx-4 mb-4 mt-52 rounded-xl border border-gray-200 bg-gray-50 p-4 space-y-3">
+
+        <h2 className="text-base font-bold">
+          Customize Demo Receipt
+        </h2>
+
+        <div>
+          <label className="mb-1 block text-sm font-semibold">
+            Receiver Name
+          </label>
+
+          <input
+            type="text"
+            value={receiverName}
+            onChange={(e) => setReceiverName(e.target.value)}
+            placeholder="Enter receiver name"
+            className="w-full rounded-lg border border-gray-300 bg-white px-3 py-3 text-base outline-none focus:border-blue-700"
+          />
+        </div>
+
+        <div>
+          <label className="mb-1 block text-sm font-semibold">
+            Receiver UPI ID
+          </label>
+
+          <input
+            type="text"
+            value={receiverUPI}
+            onChange={(e) => setReceiverUPI(e.target.value)}
+            placeholder="Enter UPI ID"
+            className="w-full rounded-lg border border-gray-300 bg-white px-3 py-3 text-base outline-none focus:border-blue-700"
+          />
+        </div>
+
+      </div>
+       
     </div>
   );
 }
