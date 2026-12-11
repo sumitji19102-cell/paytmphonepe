@@ -295,12 +295,14 @@ export default function App() {
 
       </div>
 
- <div className="overflow-hidden rounded-xl">
-  <img
-    src="https://i.ibb.co/spYCgmS9/file-0000000098888211aaad493b2e530d05.png"
-    alt="Poster"
-    className="w-full h-[55px] object-contain"
-  />
+<div className="fixed bottom-0 left-0 z-50 w-full bg-white px-0 py-[1px]">
+  <div className="overflow-hidden rounded-xl">
+    <img
+      src="https://i.ibb.co/spYCgmS9/file-0000000098888211aaad493b2e530d05.png"
+      alt="Poster"
+      className="w-full h-[55px] object-contain"
+    />
+  </div>
 </div>
 
       {/* Two Input Boxes */}
