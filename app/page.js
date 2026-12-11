@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { IoIosArrowUp } from "react-icons/io";
 
 export default function App() {
   const generateReference = () => {
@@ -212,6 +213,73 @@ export default function App() {
               <span className="text-[12px] text-blue-800 font-bold">Copy</span>
             </p>
           </div>
+
+
+          <div className="flex text-[13px] items-center gap-2 text-blue-800 mt-2">Payment Details <IoIosArrowUp />
+ </div>
+<div className="w-full bg-white px-[10px] py-[10px]">
+
+  <div className="flex">
+
+    {/* Continuous Timeline */}
+    <div className="flex flex-col items-center shrink-0">
+
+      {/* Step 1 */}
+      <div className="flex h-[13px] w-[13px] items-center justify-center rounded-full bg-[#2DBD87] shrink-0">
+        <svg viewBox="0 0 24 24" fill="none"
+          className="h-[9px] w-[9px]"
+          stroke="white" strokeWidth="3.5"
+          strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 12.5L10 17L20 7" />
+        </svg>
+      </div>
+
+      <div className="w-[1px] flex-1 bg-[#E5E5E5]" />
+
+      {/* Step 2 */}
+      <div className="flex h-[13px] w-[13px] items-center justify-center rounded-full bg-[#2DBD87] shrink-0">
+        <svg viewBox="0 0 24 24" fill="none"
+          className="h-[9px] w-[9px]"
+          stroke="white" strokeWidth="3.5"
+          strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 12.5L10 17L20 7" />
+        </svg>
+      </div>
+
+      <div className="w-[1px] flex-1 bg-[#E5E5E5]" />
+
+      {/* Step 3 */}
+      <div className="flex h-[13px] w-[13px] items-center justify-center rounded-full bg-[#2DBD87] shrink-0">
+        <svg viewBox="0 0 24 24" fill="none"
+          className="h-[9px] w-[9px]"
+          stroke="white" strokeWidth="3.5"
+          strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 12.5L10 17L20 7" />
+        </svg>
+      </div>
+
+    </div>
+
+    {/* Text Content */}
+    <div className="ml-[12px] flex flex-col gap-[24px]">
+
+      <p className="text-[13px] leading-[1.35] font-medium tracking-[0.2px] text-[#292929]">
+        Payment Started by Aneesh Kumar Maurya
+      </p>
+
+      <p className="text-[13px] leading-[1.35] font-medium tracking-[0.2px] text-[#292929]">
+        Money transferred from Your State Bank Of India A/c - 2856
+      </p>
+
+      <p className="text-[13px] leading-[1.35] font-medium tracking-[0.2px] text-[#292929]">
+        Payment Received by {receiverName}
+      </p>
+
+    </div>
+
+  </div>
+</div>
+
         </section>
 
         
